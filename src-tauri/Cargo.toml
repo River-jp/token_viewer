@@ -1,0 +1,31 @@
+[package]
+name = "token-bar"
+version = "0.1.0"
+description = "Lightweight AI Agent 5h & weekly token/quota monitor for Windows taskbar"
+authors = ["token-bar"]
+edition = "2021"
+
+[lib]
+name = "token_bar_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6"
+rusqlite = { version = "0.35", features = ["bundled"] }
+walkdir = "2"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
